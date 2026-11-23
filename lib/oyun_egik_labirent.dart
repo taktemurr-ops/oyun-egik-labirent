@@ -5,7 +5,6 @@ import 'package:arcade_motoru/egik.dart';
 import 'package:flutter/material.dart';
 import 'package:studio_core/app/arcade_stage.dart';
 import 'package:studio_core/app/game_api.dart';
-import 'package:studio_core/core/game_rules.dart';
 
 const egikId = 'oyun-egik-labirent';
 
@@ -88,7 +87,7 @@ final egikConfig = GameConfig(
   rules: egikRules,
   buildPlay: (ctx) => ArcadeStage(
     ctx: ctx,
-    create: () => egikRules.createSim((ctx.generated as GeneratedLevel).puzzle),
+    create: () => egikRules.createSim(ctx.generated.puzzle),
     paint: (c, s, p, t) {
       arcadeLang = ctx.lang;
       paintTilt(c, s, p, t);
